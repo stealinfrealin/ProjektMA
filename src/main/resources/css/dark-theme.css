@@ -1,0 +1,78 @@
+.app-root {
+    -fx-background-color: #171C25;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+}
+
+.label {
+    -fx-text-fill: #E5EAF1;
+}
+
+.text-field {
+    -fx-background-color: #252D3A;
+    -fx-border-color: #3B4657;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+    -fx-padding: 9px;
+    -fx-text-fill: #F1F5F9;
+}
+
+.text-field:focused {
+    -fx-border-color: #6199EF;
+}
+
+.combo-box {
+    -fx-background-color: #252D3A;
+    -fx-border-color: #3B4657;
+    -fx-border-radius: 7px;
+    -fx-background-radius: 7px;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #252D3A;
+    -fx-text-fill: #F1F5F9;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #252D3A;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #F1F5F9;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #39485E;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.add-button {
+    -fx-background-color: #3978D6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+}
+
+.add-button:hover {
+    -fx-background-color: #2865BD;
+}
+
+.status-label {
+    -fx-text-fill: #AAB6C7;
+}
+
+.update-label {
+    -fx-text-fill: #AAB6C7;
+    -fx-font-size: 11px;
+}
+
+.currency-row {
+    -fx-background-color: #252D3A;
+    -fx-background-radius: 10px;
+    -fx-border-color: #3B4657;
+    -fx-border-radius: 10px;
+}
