@@ -17,7 +17,7 @@ public class Currency {
 
         this.code = code.toUpperCase();
         this.name = name;
-        this.flag = flag == null ? "🌐" : flag;
+        this.flag = flag == null ? "?" : flag;
     }
 
     public String getCode() {

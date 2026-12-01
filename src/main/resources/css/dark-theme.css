@@ -47,6 +47,15 @@
 
 .button {
     -fx-cursor: hand;
+    -fx-background-color: #3978D6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+}
+
+.button:hover {
+    -fx-background-color: #2865BD;
 }
 
 .add-button {
@@ -58,6 +67,31 @@
 }
 
 .add-button:hover {
+    -fx-background-color: #2865BD;
+}
+
+.number-button {
+    -fx-background-color: #4A85DC;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px;
+}
+
+.number-button:hover {
+    -fx-background-color: #3978D6;
+}
+
+.keyboard-toggle-button {
+    -fx-background-color: #3978D6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px;
+}
+
+.keyboard-toggle-button:hover {
     -fx-background-color: #2865BD;
 }
 
@@ -75,4 +109,74 @@
     -fx-background-radius: 10px;
     -fx-border-color: #3B4657;
     -fx-border-radius: 10px;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: #252525;
+}
+
+.scroll-bar:vertical {
+    -fx-pref-width: 10px;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #777777;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #AAAAAA;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #353535;
+    -fx-background-radius: 5px;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+}
+
+.chart {
+    -fx-text-fill: #F1F1F1;
+}
+
+.chart-title {
+    -fx-text-fill: #F1F1F1;
+}
+
+.axis-label {
+    -fx-text-fill: #F1F1F1;
+}
+
+.axis {
+    -fx-tick-label-fill: #F1F1F1;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #F1F1F1;
+}
+
+.chart-legend {
+    -fx-text-fill: #F1F1F1;
 }
