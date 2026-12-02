@@ -29,7 +29,6 @@ import javafx.scene.control.ScrollPane;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
-import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
@@ -74,6 +73,7 @@ public class MainView {
     private final Button historyButton;
     private final Button statisticsButton;
     private final Button backButton;
+    private final Button clearHistoryButton;
 
     private final Button addButton;
     private final Label statusLabel;
@@ -210,6 +210,8 @@ public class MainView {
         historyButton = new Button("Historia konwersji");
         historyButton.setMaxWidth(Double.MAX_VALUE);
 
+        clearHistoryButton = new Button("Wyczyść historię");
+
         statisticsButton = new Button("Statystyki");
         statisticsButton.setMaxWidth(Double.MAX_VALUE);
 
@@ -329,6 +331,7 @@ public class MainView {
 
         subtitle.setText("Historia");
         historyList.getChildren().clear();
+        historyList.getChildren().add(clearHistoryButton);
 
         if (history == null || history.isEmpty()) {
 
@@ -656,10 +659,6 @@ public class MainView {
         return numberButtons;
     }
 
-    public Button getKeyboardToggleButton() {
-        return keyboardToggleButton;
-    }
-
     public List<CurrencyRow> getRows() {
         return rows;
     }
@@ -670,6 +669,10 @@ public class MainView {
 
     public Button getHistoryButton() {
         return historyButton;
+    }
+
+    public Button getClearHistoryButton() {
+        return clearHistoryButton;
     }
 
     public Button getStatisticsButton() {
@@ -863,6 +866,10 @@ public class MainView {
                     amountField,
                     removeButton
             );
+        }
+
+        public Currency getSelectedCurrency() {
+            return currencyBox.getValue();
         }
 
         public HBox getRoot() {

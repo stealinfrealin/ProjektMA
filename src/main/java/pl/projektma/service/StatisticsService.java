@@ -1,4 +1,3 @@
-
 package pl.projektma.service;
 
 import pl.projektma.model.ConversionRecord;

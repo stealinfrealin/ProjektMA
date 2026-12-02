@@ -1,7 +1,5 @@
 package pl.projektma.util;
 
-// KLASA NIEAKTYWNA - przeznaczona do dalszej pracy nad zapisem i odczytem danych
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;

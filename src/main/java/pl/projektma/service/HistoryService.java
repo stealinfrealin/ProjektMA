@@ -1,7 +1,5 @@
 package pl.projektma.service;
 
-// KLASA NIEAKTYWNA - przeznaczona do dalszej pracy nad historią konwersji
-
 import pl.projektma.model.ConversionRecord;
 
 import java.util.ArrayList;

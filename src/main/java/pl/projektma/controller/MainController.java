@@ -35,6 +35,9 @@ import java.util.List;
 import java.util.Map;
 import java.io.IOException;
 
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+
 public class MainController {
 
     private final MainView view;
@@ -103,6 +106,46 @@ public class MainController {
         view.getHistoryButton().setOnAction(event ->
                 view.showHistory(historyService.getHistory())
         );
+
+        view.getClearHistoryButton().setOnAction(event -> {
+            Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+            confirmation.setTitle("Wyczyść historię");
+            confirmation.setHeaderText("Czy na pewno chcesz usunąć całą historię?");
+            confirmation.setContentText("Tej operacji nie można cofnąć.");
+
+            if (confirmation.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+
+                // Zachowujemy kopię na wypadek błędu zapisu.
+                List<ConversionRecord> previousHistory =
+                        new ArrayList<>(historyService.getHistory());
+
+                // Zatrzymujemy oczekujący zapis i usuwamy poprzednią konwersję.
+                historyDelay.stop();
+                pendingRecord = null;
+                lastSuccessfulRecord = null;
+
+                historyService.clearHistory();
+
+                try {
+                    fileManager.saveHistory(historyService.getHistory());
+
+                    view.showHistory(historyService.getHistory());
+                    view.getStatusLabel().setText("Historia została wyczyszczona.");
+
+                } catch (IOException e) {
+
+                    // Jeśli zapis się nie udał, przywracamy historię w pamięci.
+                    for (ConversionRecord record : previousHistory) {
+                        historyService.addRecord(record);
+                    }
+
+                    view.showHistory(historyService.getHistory());
+                    view.getStatusLabel().setText(
+                            "Nie udało się wyczyścić historii: " + e.getMessage()
+                    );
+                }
+            }
+        });
 
         view.getStatisticsButton().setOnAction(event -> {
             showingStatistics = true;
@@ -698,14 +741,34 @@ public class MainController {
             return;
         }
 
-        view.removeCurrencyRow(row);
+        // Pobieramy kod usuwanej waluty.
+        Currency currency = row.getSelectedCurrency();
 
-        view.getStatusLabel().setText(
-                "Usunięto walutę z konwertera."
+        String currencyCode = currency != null
+                ? currency.getCode()
+                : "wybraną walutę?";
+
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Usuń walutę");
+        confirmation.setHeaderText(
+                "Czy na pewno chcesz usunąć " + currencyCode + " z konwertera?"
+        );
+        confirmation.setContentText(
+                "Waluta zostanie usunięta z aktualnej listy."
         );
 
-        recalculateFromAnyRow();
+        if (confirmation.showAndWait().orElse(ButtonType.CANCEL) == ButtonType.OK) {
+
+            view.removeCurrencyRow(row);
+
+            view.getStatusLabel().setText(
+                    "Usunięto walutę " + currencyCode + " z konwertera."
+            );
+
+            recalculateFromAnyRow();
+        }
     }
+
 
     public void stop() {
 

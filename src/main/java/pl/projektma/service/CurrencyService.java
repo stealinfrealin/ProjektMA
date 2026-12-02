@@ -54,8 +54,7 @@ public class CurrencyService implements CurrencyCatalog {
                     new NbpCurrency(
                             code,
                             name,
-                            flag,
-                            "A"
+                            flag
                     )
             );
         }
