@@ -23,11 +23,17 @@ public class RefreshServiceTest {
             testSuccessfulRefresh();
             testErrorPreservesPreviousRates();
 
-            System.out.println("\nWSZYSTKIE TESTY ZAKOŃCZONE POMYŚLNIE!");
+            System.out.println(
+                    "\nWSZYSTKIE TESTY ZAKOŃCZONE POMYŚLNIE!"
+            );
 
         } catch (Exception e) {
-            System.out.println("\nTEST NIE POWIÓDŁ SIĘ:");
+            System.err.println("\nTEST NIE POWIÓDŁ SIĘ:");
             e.printStackTrace();
+
+            throw new AssertionError(
+                    "Niepowodzenie RefreshServiceTest.", e
+            );
         }
     }
 
@@ -55,8 +61,9 @@ public class RefreshServiceTest {
         try {
             service.start(
                     rates -> {
-                        System.out.println("Otrzymano kursy: "
-                                + rates.size());
+                        System.out.println(
+                                "Otrzymano kursy: " + rates.size()
+                        );
                         latch.countDown();
                     },
                     error -> System.out.println(
@@ -82,11 +89,15 @@ public class RefreshServiceTest {
                 );
             }
 
-            System.out.println("Kurs EUR: "
-                    + service.getLatestRates().get("EUR").getRate());
+            System.out.println(
+                    "Kurs EUR: "
+                            + service.getLatestRates().get("EUR").getRate()
+            );
 
-            System.out.println("Data aktualizacji: "
-                    + service.getLastSuccessfulUpdate());
+            System.out.println(
+                    "Data aktualizacji: "
+                            + service.getLastSuccessfulUpdate()
+            );
 
             System.out.println("TEST 1 ZALICZONY.");
 
@@ -98,8 +109,12 @@ public class RefreshServiceTest {
     private static void testErrorPreservesPreviousRates()
             throws Exception {
 
-        System.out.println("\nTEST 2: Zachowanie kursów po błędzie");
-        System.out.println("TEST 2 zostanie wykonany po 30 sekundach...");
+        System.out.println(
+                "\nTEST 2: Zachowanie kursów po błędzie"
+        );
+        System.out.println(
+                "TEST 2 zostanie wykonany po 30 sekundach..."
+        );
 
         AtomicInteger callCount = new AtomicInteger(0);
 
@@ -119,7 +134,9 @@ public class RefreshServiceTest {
                 return testRates;
             }
 
-            throw new IOException("Symulowany brak połączenia.");
+            throw new IOException(
+                    "Symulowany brak połączenia."
+            );
         };
 
         RefreshService service = new RefreshService(provider);
@@ -146,7 +163,7 @@ public class RefreshServiceTest {
             }
 
             Map<String, ExchangeRate> previousRates =
-                    service.getLatestRates();
+                    Map.copyOf(service.getLatestRates());
 
             if (!errorLatch.await(35, TimeUnit.SECONDS)) {
                 throw new AssertionError(

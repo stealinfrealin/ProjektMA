@@ -20,6 +20,12 @@ public class NbpApiTest {
         try {
             Map<String, ExchangeRate> rates = apiClient.fetchRates();
 
+            if (rates == null || rates.isEmpty()) {
+                throw new AssertionError(
+                        "API NBP zwróciło pustą listę kursów."
+                );
+            }
+
             System.out.println("Połączenie z NBP: OK");
             System.out.println("Liczba pobranych walut: " + rates.size());
             System.out.println();
@@ -49,14 +55,23 @@ public class NbpApiTest {
 
         } catch (IOException e) {
 
-            System.out.println("Błąd połączenia z NBP:");
-            System.out.println(e.getMessage());
+            System.err.println("Błąd połączenia z NBP:");
+            e.printStackTrace();
+
+            throw new AssertionError(
+                    "Nie udało się pobrać kursów z API NBP.", e
+            );
 
         } catch (InterruptedException e) {
 
             Thread.currentThread().interrupt();
 
-            System.out.println("Test został przerwany.");
+            System.err.println("Test został przerwany.");
+            e.printStackTrace();
+
+            throw new AssertionError(
+                    "Przerwano pobieranie danych z API NBP.", e
+            );
         }
     }
 }

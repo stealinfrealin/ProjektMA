@@ -1,6 +1,5 @@
 package pl.projektma.tests;
 
-import pl.projektma.api.NbpApiClient;
 import pl.projektma.model.ExchangeRate;
 import pl.projektma.service.ConversionService;
 
@@ -11,107 +10,88 @@ public class ConversionServiceTest {
 
     public static void main(String[] args) {
 
+        // Kontrolowane kursy – niezależne od aktualnych danych NBP.
+        // Wszystkie wartości wyrażone są względem PLN.
+        Map<String, ExchangeRate> rates = Map.of(
+                "PLN", new ExchangeRate(
+                        "PLN", "polski złoty",
+                        new BigDecimal("1.0"), "TEST"
+                ),
+                "EUR", new ExchangeRate(
+                        "EUR", "euro",
+                        new BigDecimal("4.0"), "TEST"
+                ),
+                "USD", new ExchangeRate(
+                        "USD", "dolar amerykański",
+                        new BigDecimal("4.0"), "TEST"
+                ),
+                "GBP", new ExchangeRate(
+                        "GBP", "funt brytyjski",
+                        new BigDecimal("5.0"), "TEST"
+                )
+        );
+
+        ConversionService conversionService = new ConversionService();
+
+        System.out.println("================================");
+        System.out.println("     TEST CONVERSION SERVICE");
+        System.out.println("================================");
+
+        // Test 1: PLN -> EUR
+        BigDecimal plnToEur = conversionService.convert(
+                new BigDecimal("100"), "PLN", "EUR", rates
+        );
+        assertEquals("25.00", plnToEur, "100 PLN -> EUR");
+        System.out.println("100 PLN -> EUR: " + plnToEur + " [OK]");
+
+        // Test 2: EUR -> PLN
+        BigDecimal eurToPln = conversionService.convert(
+                new BigDecimal("100"), "EUR", "PLN", rates
+        );
+        assertEquals("400.00", eurToPln, "100 EUR -> PLN");
+        System.out.println("100 EUR -> PLN: " + eurToPln + " [OK]");
+
+        // Test 3: USD -> GBP
+        BigDecimal usdToGbp = conversionService.convert(
+                new BigDecimal("100"), "USD", "GBP", rates
+        );
+        assertEquals("80.00", usdToGbp, "100 USD -> GBP");
+        System.out.println("100 USD -> GBP: " + usdToGbp + " [OK]");
+
+        // Test 4: PLN -> PLN
+        BigDecimal plnToPln = conversionService.convert(
+                new BigDecimal("100"), "PLN", "PLN", rates
+        );
+        assertEquals("100.00", plnToPln, "100 PLN -> PLN");
+        System.out.println("100 PLN -> PLN: " + plnToPln + " [OK]");
+
+        // Test 5: Kwota ujemna powinna wywołać wyjątek.
         try {
-            // Pobieramy aktualne kursy z NBP.
-            NbpApiClient apiClient = new NbpApiClient();
-            Map<String, ExchangeRate> rates = apiClient.fetchRates();
-
-            // Tworzymy serwis przeliczający.
-            ConversionService conversionService =
-                    new ConversionService();
-
-            System.out.println("================================");
-            System.out.println("     TEST CONVERSION SERVICE");
-            System.out.println("================================");
-
-            // Test 1: PLN -> EUR
-            BigDecimal plnToEur = conversionService.convert(
-                    new BigDecimal("100"),
-                    "PLN",
-                    "EUR",
-                    rates
+            conversionService.convert(
+                    new BigDecimal("-10"), "PLN", "EUR", rates
             );
 
-            System.out.println("100 PLN -> EUR: " + plnToEur);
-
-            // Test 2: EUR -> PLN
-            BigDecimal eurToPln = conversionService.convert(
-                    new BigDecimal("100"),
-                    "EUR",
-                    "PLN",
-                    rates
+            throw new AssertionError(
+                    "Nie wykryto nieprawidłowej kwoty ujemnej."
             );
 
-            System.out.println("100 EUR -> PLN: " + eurToPln);
+        } catch (IllegalArgumentException expected) {
+            System.out.println("Kwota ujemna: poprawnie wykryto wyjątek. [OK]");
+        }
 
-            // Test 3: USD -> GBP
-            BigDecimal usdToGbp = conversionService.convert(
-                    new BigDecimal("100"),
-                    "USD",
-                    "GBP",
-                    rates
+        System.out.println("\nWszystkie testy zakończone pomyślnie!");
+    }
+
+    private static void assertEquals(
+            String expected,
+            BigDecimal actual,
+            String testName
+    ) {
+        if (actual.compareTo(new BigDecimal(expected)) != 0) {
+            throw new AssertionError(
+                    testName + " – oczekiwano: " + expected
+                            + ", otrzymano: " + actual
             );
-
-            System.out.println("100 USD -> GBP: " + usdToGbp);
-
-            // Test 4: PLN -> PLN
-            BigDecimal plnToPln = conversionService.convert(
-                    new BigDecimal("100"),
-                    "PLN",
-                    "PLN",
-                    rates
-            );
-
-            System.out.println("100 PLN -> PLN: " + plnToPln);
-
-            if (plnToPln.compareTo(new BigDecimal("100.00")) != 0) {
-                throw new AssertionError("Błąd przeliczenia PLN na PLN.");
-            }
-
-            // Test 5: Przeliczenie w obie strony.
-            BigDecimal backToPln = conversionService.convert(
-                    plnToEur,
-                    "EUR",
-                    "PLN",
-                    rates
-            );
-
-            System.out.println("100 PLN -> EUR -> PLN: " + backToPln);
-
-            BigDecimal difference = backToPln
-                    .subtract(new BigDecimal("100"))
-                    .abs();
-
-            if (difference.compareTo(new BigDecimal("0.05")) > 0) {
-                throw new AssertionError(
-                        "Zbyt duża różnica przy przeliczaniu w obie strony."
-                );
-            }
-
-            // Test 6: Kwota ujemna powinna wywołać wyjątek.
-            try {
-                conversionService.convert(
-                        new BigDecimal("-10"),
-                        "PLN",
-                        "EUR",
-                        rates
-                );
-
-                throw new AssertionError(
-                        "Nie wykryto nieprawidłowej kwoty ujemnej."
-                );
-
-            } catch (IllegalArgumentException expected) {
-                System.out.println(
-                        "Kwota ujemna: poprawnie wykryto wyjątek."
-                );
-            }
-
-            System.out.println("\nWszystkie testy zakończone pomyślnie!");
-
-        } catch (Exception e) {
-            System.out.println("Test nie powiódł się:");
-            e.printStackTrace();
         }
     }
 }

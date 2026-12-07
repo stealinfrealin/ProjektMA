@@ -29,11 +29,16 @@ public class FileManager {
             .create();
 
     public FileManager() {
-        this.historyFile = Path.of(
+        this(Path.of(
                 System.getProperty("user.home"),
                 ".projektma",
                 "history.json"
-        );
+        ));
+    }
+
+    // Konstruktor umożliwiający wskazanie własnej ścieżki pliku.
+    public FileManager(Path historyFile) {
+        this.historyFile = historyFile;
     }
 
     public void saveHistory(List<ConversionRecord> history)
